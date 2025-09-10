@@ -14,5 +14,4 @@ RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" &&
 RUN apt-get update && apt-get install -y \
     nano \
     unzip \
-    libaio1 \
 && docker-php-ext-install pdo pdo_mysql

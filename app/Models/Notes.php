@@ -14,6 +14,7 @@ class Notes extends Model
         'noteTitle',
         'noteDescription',
         'idNoteCategories',
+        'noteFinished',
     ];
 
     public $incrementing = true;

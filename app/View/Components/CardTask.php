@@ -13,6 +13,8 @@ class CardTask extends Component
      */
     public function __construct(
         public string $noteTitle,
+        public string $noteId,
+        public string $noteChecked,
         ) {}
 
     /**

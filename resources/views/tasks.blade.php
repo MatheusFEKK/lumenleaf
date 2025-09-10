@@ -1,5 +1,5 @@
 @include('partials.header')
-
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <div class="d-flex min-vw-100 min-vh-100" id="main-panel">
     @include('components.sidebar')
     

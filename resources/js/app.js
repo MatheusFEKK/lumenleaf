@@ -3,14 +3,18 @@ import '../css/app.css';
 import { main } from '@popperjs/core';
 
 window.toggleNoteCreator = toggleNoteCreator;
+window.noteDetails = noteDetails;
 
 function toggleNoteCreator(mainContainer, childElement, idCategorie)
 
 {
     let firstElement  = document.getElementById(mainContainer);
     let secondElement = document.getElementById(childElement);
-    document.getElementById('idNoteCategories').value = idCategorie;
-
+    document.getElementById('titleNote').value = "";
+    if (idCategorie)
+    {
+        document.getElementById('idNoteCategories').value = idCategorie;
+    }
         if (!secondElement.classList.contains('active'))
             {
             secondElement.classList.add('active');
@@ -38,4 +42,19 @@ function toggleNoteCreator(mainContainer, childElement, idCategorie)
            }
             
         });
+    }
+
+    async function noteDetails(noteID)
+    {
+        const response = await fetch ('/showTask/'+noteID)
+        .then(async (response) => {
+            toggleNoteCreator('main-panel', 'creatorNote', noteID);
+            const taskDetails = await response.json();
+            const noteTitle = document.querySelector('#titleNote');
+            const noteDescription = document.querySelector('#noteDescription');
+            noteTitle.value = taskDetails[0].noteTitle;
+            noteDescription.value = taskDetails[0].noteDescription;
+
+        });
+        console.log(taskDetails);
     }

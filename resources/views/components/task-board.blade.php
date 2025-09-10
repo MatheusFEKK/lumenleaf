@@ -13,7 +13,7 @@
         </button>
         <div class="d-flex flex-column tasks-holder mt-2 gap-2">
             @foreach ($data as $task)
-                <x-card-task note-title='{{$task->noteTitle}}' />
+                <x-card-task note-id='{{$task->idNote}}' note-checked='{{$task->noteFinished}}' note-title='{{$task->noteTitle}}' />
             @endforeach
         </div>
     </div>

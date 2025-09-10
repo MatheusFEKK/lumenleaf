@@ -12,10 +12,13 @@ class UserController extends Controller
 {
     public function Home ()
     {
+        $notes = Notes::where('idUser', Auth::user()->idUser)->get();
+
         return view ('welcome', [
             'title' => 'Home - LumenLeaf',
             'username' => Auth::user()->nameUser,
             'useremail' => Auth::user()->emailUser,
+            'tasksUser' => $notes,
         ]);
     }
 
@@ -28,9 +31,8 @@ class UserController extends Controller
             'username' => Auth::user()->nameUser,
             'useremail' => Auth::user()->emailUser,
             'tasksUser' => $notes,
-            'categories' => NotesCategories::all(),
+            'categories' => NotesCategories::where('idUser', AUth::user()->idUser)->get(),
         ]);
-
     }
 
     public function Signup()
@@ -79,5 +81,32 @@ class UserController extends Controller
             return redirect('/tasks')
             ->withErrors($data);
         }
+    }
+
+    public function taskDone($noteId)
+    {
+        if ($noteId)
+        {
+            Notes::where('idNote', $noteId)->update(['noteFinished' => 1]);
+
+            return redirect ('/tasks');
+        }
+    }
+
+    public function undoneTask($noteId)
+    {
+        if ($noteId)
+        {
+            Notes::where('idNote', $noteId)->update(['noteFinished' => 0]);
+
+            return redirect('/tasks');
+        }
+    }
+
+    public function GetTaskDetails($noteId)
+    {
+        $note = Notes::where('idNote', $noteId)->get();
+
+        return json_encode($note);
     }
 }
