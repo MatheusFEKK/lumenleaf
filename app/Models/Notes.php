@@ -27,4 +27,14 @@ class Notes extends Model
     {
         return $this->belongsTo(UserModel::class, 'idUser');
     }
+
+    public function undone($noteId)
+    {
+        return $this->where('idNote', $noteId)->update(['noteFinished' => 0]);
+    }
+
+    public function done($noteId)
+    {
+        return  $this->where('idNote', $noteId)->update(['noteFinished' => 1]);
+    }
 }

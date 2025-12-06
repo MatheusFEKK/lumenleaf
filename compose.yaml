@@ -9,7 +9,7 @@ services:
     db:
       container_name: database
       image: mysql
-      environment:
+      environment: 
         MYSQL_ROOT_PASSWORD: 10012019
         MYSQL_DATABASE: lumenleaf_db
         MYSQL_PASSWORD: 10012019

@@ -87,7 +87,7 @@ class UserController extends Controller
     {
         if ($noteId)
         {
-            Notes::where('idNote', $noteId)->update(['noteFinished' => 1]);
+            Notes::done($noteId);
 
             return redirect ('/tasks');
         }
@@ -97,7 +97,7 @@ class UserController extends Controller
     {
         if ($noteId)
         {
-            Notes::where('idNote', $noteId)->update(['noteFinished' => 0]);
+            Notes::undoneTask($noteId);
 
             return redirect('/tasks');
         }

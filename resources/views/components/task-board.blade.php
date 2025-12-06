@@ -35,7 +35,7 @@
                                 </div>
                             @enderror
                             <label class="text-light" for="titleNote">Title Note...</label>
-                            <input class="brunswickGreen pt-3 border border-black border-top-0 border-start-0 border-end-0 text-light" type="text" name="noteTitle" id="titleNote" placeholder="What's in your mind?">
+                            <input class="brunswickGreen pt-3 border border-black border-top-0 border-start-0 border-end-0 text-light" type="text" name="noteTitle" id="noteTitle" placeholder="What's in your mind?">
                         </div>
                          @error('noteDescription')
                                 <div class="error-message text-light">
